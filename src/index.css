@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-obsidian text-ivory font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-emerald/30 text-ivory;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-obsidian;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-titanium rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-emerald-deep;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-charcoal/70 backdrop-blur-xl border border-gold-dim/60 rounded-2xl;
+  }
+
+  .metal-card {
+    @apply bg-gradient-to-b from-titanium/50 to-charcoal border border-white/5 rounded-2xl shadow-card;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-emerald text-obsidian font-semibold tracking-wide text-sm uppercase transition-all duration-300 hover:bg-emerald-glow hover:shadow-emerald-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-gold/60 text-gold font-semibold tracking-wide text-sm uppercase transition-all duration-300 hover:border-gold hover:bg-gold/10 hover:shadow-gold-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-muted transition-colors duration-200 hover:text-ivory hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg bg-obsidian/80 border border-white/10 px-4 py-3 text-sm text-ivory placeholder-muted/60 transition-colors duration-200 focus:border-emerald focus:outline-none focus:ring-1 focus:ring-emerald;
+  }
+
+  .input-label {
+    @apply block text-xs font-medium uppercase tracking-widest text-muted mb-2;
+  }
+
+  .gold-rule {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent;
+  }
+
+  .section-label {
+    @apply text-xs font-mono uppercase tracking-[0.3em] text-gold;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(rgba(22, 163, 106, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(22, 163, 106, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}

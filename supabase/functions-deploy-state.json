@@ -1,0 +1,13 @@
+{
+  "projectId": "73532892",
+  "functions": {
+    "ai-study-assistant": {
+      "hasChanged": false,
+      "hash": "66977f5c341e975aba85f03917e2fbdacae43caa8fa39aa07ce4886499434f5d"
+    },
+    "youtube-import": {
+      "hasChanged": false,
+      "hash": "057ae398f489a55651d011186833771f479ad0fc581a586c761b96682d3bc4be"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# EngiMate edge functions
+
+[functions.ai-study-assistant]
+verify_jwt = true
+
+[functions.youtube-import]
+verify_jwt = true

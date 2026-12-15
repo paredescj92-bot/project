@@ -1,3 +1,5 @@
+export {}; // makes this file a module so its top-level names don't clash with other functions
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",

@@ -1,3 +1,5 @@
+export {}; // makes this file a module so its top-level names don't clash with other functions
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
@@ -255,11 +257,7 @@ Deno.serve(async (req: Request) => {
       return errorResponse("Invalid request body", 400);
     }
 
-    const raw = Array.isArray(messages)
-      ? messages
-      : messages?.message
-        ? [{ role: "user", content: String(messages.message) }]
-        : [];
+    const raw = messages;
 
     // keep last 20 non-empty messages
     const trimmed = raw

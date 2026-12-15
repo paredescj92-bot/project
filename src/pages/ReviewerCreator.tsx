@@ -168,18 +168,21 @@ export default function StudyGenerator() {
       // 2) Fall back to the Supabase edge function (captions only).
       let data: { title?: string; author?: string; transcript?: string; error?: string } | null = null;
       let localError = '';
-      try {
-        const res = await fetch('/api/transcribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url: ytUrl.trim() }),
-        });
-        const isJson = res.headers.get('content-type')?.includes('application/json');
-        const body = isJson ? await res.json() : null;
-        if (res.ok && body?.transcript) data = body;
-        else if (body?.error) localError = String(body.error);
-      } catch {
-        // local endpoint unreachable — use the fallback below
+      // The endpoint only exists in the Vite dev server, so don't call it in production builds.
+      if (import.meta.env.DEV) {
+        try {
+          const res = await fetch('/api/transcribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: ytUrl.trim() }),
+          });
+          const isJson = res.headers.get('content-type')?.includes('application/json');
+          const body = isJson ? await res.json() : null;
+          if (res.ok && body?.transcript) data = body;
+          else if (body?.error) localError = String(body.error);
+        } catch {
+          // local endpoint unreachable — use the fallback below
+        }
       }
 
       if (!data) {

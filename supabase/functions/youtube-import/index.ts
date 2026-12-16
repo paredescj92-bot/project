@@ -109,11 +109,21 @@ Deno.serve(async (req: Request) => {
     }
     if (res.status === 429 || body?.error === "limit-exceeded") {
       console.error("Supadata limit exceeded:", body?.message);
-      return json({ error: "Video import is busy or out of credits. Try again later." }, 502);
+      return json(
+        { error: "Video import is busy or out of credits (Supadata limit reached). Try again later.", upstream: body?.error ?? res.status },
+        502,
+      );
     }
     if (!res.ok) {
       console.error("Supadata error:", res.status, body?.error, body?.message);
-      return json({ error: "The transcript service failed. Try again shortly." }, 502);
+      const detail = [body?.error, body?.message].filter(Boolean).join(": ");
+      return json(
+        {
+          error: `The transcript service failed (HTTP ${res.status}${detail ? `, ${detail}` : ""}). Try again shortly.`,
+          upstream: body?.error ?? res.status,
+        },
+        502,
+      );
     }
 
     const transcript = String(body?.content ?? "").slice(0, MAX_TRANSCRIPT_CHARS);
